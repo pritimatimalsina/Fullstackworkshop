@@ -124,6 +124,15 @@ main > section h2 {
     transform: translateY(-5px);
 }
 
+.course img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
 .course h3 {
     margin-bottom: 10px;
 }
@@ -159,6 +168,16 @@ figure {
     margin: auto;
 }
 
+figure img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 280px;
+    object-fit: cover;
+    margin: auto;
+    border-radius: 10px;
+}
+
 .study-picture {
     height: 220px;
     background-color: #e8e6f7;
@@ -173,8 +192,11 @@ figcaption {
 
 video {
     display: block;
-    max-width: 100%;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
     margin-top: 15px;
+    border-radius: 8px;
 }
 
 audio {
@@ -266,5 +288,9 @@ footer p {
 
     aside {
         padding: 30px 20px;
+    }
+
+    figure img {
+        height: 220px;
     }
 }

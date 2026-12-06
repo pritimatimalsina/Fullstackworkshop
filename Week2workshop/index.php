@@ -1,3 +1,49 @@
+<?php
+
+require_once 'functions.php';
+
+$featuredCourses = [
+    [
+        "title" => "Machine Learning",
+        "description" => "Learn the basics of machine learning and how computers can learn from data.",
+        "image" => "assets/machine-learning.jpg",
+        "alt" => "Machine Learning Course",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "6 weeks",
+            "Type" => "Technology"
+        ]
+    ],
+    [
+        "title" => "Programming",
+        "description" => "Develop programming skills and learn how to create useful applications.",
+        "image" => "assets/programming.jpg",
+        "alt" => "Programming Course",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "5 weeks",
+            "Type" => "Development"
+        ]
+    ],
+    [
+        "title" => "Database Systems",
+        "description" => "Understand databases, data management and basic SQL operations.",
+        "image" => "assets/database.jpg",
+        "alt" => "Database Systems Course",
+        "category" => [
+            "Level" => "Intermediate",
+            "Length" => "8 weeks",
+            "Type" => "Technology"
+        ]
+    ]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,7 +61,7 @@
 
         <nav>
             <ul>
-                <li><a href="#courses">Enrolled Courses</a></li>
+                <li><a href="#enrolled">Enrolled Courses</a></li>
                 <li><a href="#browse">Browse Courses</a></li>
                 <li><a href="#bookmarks">Bookmarks</a></li>
                 <li><a href="#tutors">Tutors</a></li>
@@ -29,68 +75,103 @@
         <section class="welcome">
             <div>
                 <h2>Machine Learning Course</h2>
-
                 <p>
-                    Explore new skills, improve your knowledge
-                    and access useful learning materials in one place.
+                    Welcome to LearnHub. Explore learning materials,
+                    improve your skills and discover new opportunities
+                    through our online learning platform.
                 </p>
-
-                <a class="button" href="#courses">Start Learning</a>
+                <a href="#enrolled" class="button">Start Learning</a>
             </div>
         </section>
 
-        <section id="courses">
+        <section id="enrolled">
             <h2>Enrolled Courses</h2>
 
             <div class="course-container">
 
-                <article class="course">
+                <?php foreach ($featuredCourses as $course): ?>
+                    <article class="course">
 
-                    <img src="assets/machine-learning.jpg"
-                         alt="Machine Learning">
+                        <img
+                            src="<?php echo htmlspecialchars($course["image"]); ?>"
+                            alt="<?php echo htmlspecialchars($course["alt"]); ?>"
+                        >
 
-                    <h3>Machine Learning</h3>
+                        <h3><?php echo htmlspecialchars($course["title"]); ?></h3>
 
-                    <p>
-                        Learn machine learning concepts,
-                        algorithms and real-world applications.
-                    </p>
+                        <p><?php echo htmlspecialchars($course["description"]); ?></p>
 
-                    <a href="#resources">Continue Course</a>
+                        <p>
+                            Level:
+                            <?php echo htmlspecialchars($course["category"]["Level"]); ?>
+                        </p>
 
-                </article>
+                        <p>
+                            Duration:
+                            <?php echo htmlspecialchars(formatDuration($course["category"]["Length"])); ?>
+                        </p>
 
-                <article class="course">
+                        <p>
+                            Type:
+                            <?php echo htmlspecialchars($course["category"]["Type"]); ?>
+                        </p>
 
-                    <img src="assets/programming.jpg"
-                         alt="Programming">
+                    </article>
+                <?php endforeach; ?>
 
-                    <h3>Programming</h3>
+            </div>
+        </section>
 
-                    <p>
-                        Learn programming fundamentals,
-                        problem solving and object-oriented programming.
-                    </p>
+        <section id="beginner">
+            <h2>Beginner Courses</h2>
 
-                    <a href="#resources">Continue Course</a>
+            <div class="course-container">
 
-                </article>
+                <?php foreach ($beginnerCourses as $course): ?>
+                    <article class="course">
 
-                <article class="course">
+                        <h3><?php echo htmlspecialchars($course["title"]); ?></h3>
 
-                    <img src="assets/database.jpg"
-                         alt="Database Systems">
+                        <p><?php echo htmlspecialchars($course["description"]); ?></p>
 
-                    <h3>Database Systems</h3>
+                        <p>
+                            Duration:
+                            <?php echo htmlspecialchars(formatDuration($course["category"]["Length"])); ?>
+                        </p>
 
-                    <p>
-                        Understand databases, SQL, tables
-                        and database management.
-                    </p>
+                    </article>
+                <?php endforeach; ?>
 
-                    <a href="#resources">Continue Course</a>
+            </div>
+        </section>
 
-                </article>
+        <section id="overview">
+            <h2>Course at a Glance</h2>
+
+            <div class="info-card">
+
+                <h3>Course Summaries</h3>
+
+                <ul class="course-list">
+                    <?php foreach ($courseSummaries as $summary): ?>
+                        <li><?php echo htmlspecialchars($summary); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <p>
+                    <strong>Total Study Time:</strong>
+                    <?php echo $totalWeeks; ?> weeks
+                </p>
+
+                <p>
+                    <strong>Total Courses:</strong>
+                    <?php echo count($featuredCourses); ?>
+                </p>
+
+                <p>
+                    <strong>Beginner Courses:</strong>
+                    <?php echo count($beginnerCourses); ?>
+                </p>
 
             </div>
         </section>
@@ -98,136 +179,121 @@
         <section id="browse">
             <h2>Browse Courses</h2>
 
-            <ul class="course-list">
-                <li><a href="#courses">Web Development</a></li>
-                <li><a href="#courses">Cyber Security</a></li>
-                <li><a href="#courses">Data Science</a></li>
-                <li><a href="#courses">Artificial Intelligence</a></li>
-            </ul>
+            <div class="info-card">
+                <ul class="course-list">
+                    <li><a href="#enrolled">Web Development</a></li>
+                    <li><a href="#enrolled">Cyber Security</a></li>
+                    <li><a href="#enrolled">Data Science</a></li>
+                    <li><a href="#enrolled">Artificial Intelligence</a></li>
+                </ul>
+            </div>
         </section>
 
         <section id="bookmarks">
             <h2>Bookmarks</h2>
 
-            <article class="info-card">
-
-                <h3>Useful Learning Materials</h3>
-
+            <div class="info-card">
+                <h3>Your Saved Courses</h3>
                 <p>
-                    Your saved learning materials and important
-                    study resources can be accessed here.
+                    Save your favourite courses here so you can
+                    easily find and study them later.
                 </p>
+            </div>
+        </section>
 
-                <a href="#resources">View Bookmarks</a>
+        <section id="tutors">
+            <h2>Tutors</h2>
 
-            </article>
+            <div class="info-card">
+                <h3>Learn with Expert Tutors</h3>
+                <p>
+                    Get guidance and support from experienced tutors
+                    to improve your learning experience.
+                </p>
+            </div>
         </section>
 
         <section id="resources">
-
             <h2>Learning Resources</h2>
 
-            <article class="info-card">
-
+            <div class="info-card">
                 <h3>Programming Notes</h3>
+                <p>Explore programming notes and useful learning materials.</p>
+            </div>
 
-                <p>
-                    Revision notes and programming examples
-                    for students.
-                </p>
-
-                <a href="#multimedia">Read Notes</a>
-
-            </article>
-
-            <article class="info-card">
-
+            <div class="info-card">
                 <h3>Study Guides</h3>
-
-                <p>
-                    Helpful guides to improve your learning
-                    and examination preparation.
-                </p>
-
-                <a href="#multimedia">View Study Guides</a>
-
-            </article>
-
+                <p>Use study guides to organise your learning and revision.</p>
+            </div>
         </section>
 
-        <section>
-
+        <section id="study">
             <h2>Study Environment</h2>
 
             <figure>
-
-                <img src="assets/study.jpg"
-                     alt="Student studying at a desk">
-
+                <img
+                    src="assets/study.jpg"
+                    alt="A comfortable study environment"
+                    class="study-picture"
+                >
                 <figcaption>
-                    A focused study environment helps students learn effectively.
+                    Create a comfortable environment for better learning.
                 </figcaption>
-
             </figure>
-
         </section>
 
         <section id="multimedia">
-
             <h2>Learning Multimedia</h2>
 
-            <article class="info-card">
+            <div class="info-card">
+                <h3>Learning Video</h3>
 
-                <h3>Video Lesson</h3>
-
-                <video controls width="500">
-                    <source src="media/learning-video.mp4" type="video/mp4">
+                <video controls preload="metadata">
+                    <source src="assets/media/learning-video.mp4" type="video/mp4">
                     Your browser does not support video.
                 </video>
+            </div>
 
-            </article>
-
-            <article class="info-card">
-
+            <div class="info-card">
                 <h3>Study Audio</h3>
 
-                <audio controls>
-                    <source src="media/study-audio.mp3" type="audio/mpeg">
+                <audio controls preload="metadata">
+                    <source src="assets/media/study-audio.mp3" type="audio/mpeg">
                     Your browser does not support audio.
                 </audio>
-
-            </article>
-
+            </div>
         </section>
 
     </main>
 
-    <aside id="tutors">
-
+    <aside>
         <h2>Study Information</h2>
 
         <h3>Study Tip</h3>
-
-        <p>
-            Set a daily study goal and revise your course materials regularly.
-        </p>
+        <p>Make a daily study schedule and practise regularly.</p>
 
         <h3>Need Help?</h3>
-
-        <p>
-            Contact your tutors for additional academic support.
-        </p>
-
+        <p>Use the learning resources to improve your understanding.</p>
     </aside>
 
     <footer>
+        <div>
+            <h3>LearnHub</h3>
+            <p>Student Learning Resource Platform</p>
+        </div>
 
-        <h3>LearnHub</h3>
+        <div>
+            <h3>Quick Links</h3>
+            <p><a href="#enrolled">Enrolled Courses</a></p>
+            <p><a href="#browse">Browse Courses</a></p>
+            <p><a href="#resources">Resources</a></p>
+        </div>
 
-        <p>Student Learning Resource Platform</p>
-
-        <p>&copy; 2026 LearnHub. All rights reserved.</p>
-
+        <div>
+            <h3>About</h3>
+            <p>Learn, explore and improve your skills with LearnHub.</p>
+            <p>&copy; 2026 LearnHub. All rights reserved.</p>
+        </div>
     </footer>
 
 </body>
